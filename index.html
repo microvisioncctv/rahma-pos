@@ -482,6 +482,8 @@ nav.tabs button.on{color:var(--green)}
     <div class="field"><label>تليفون المحل / العنوان</label><input id="setAddr"></div>
     <button class="btn primary" id="btnSaveSet">حفظ الإعدادات</button>
     <button class="btn ghost" id="btnBackup2">تنزيل نسخة احتياطية (JSON)</button>
+    <button class="btn ghost" id="btnRestore">استرجاع من نسخة احتياطية</button>
+    <input type="file" id="fileRestore" accept="application/json,.json" class="hide">
     <button class="btn danger" id="btnClearDemo">مسح البيانات التجريبية (أصناف وعملاء وفواتير)</button>
     <div class="sectionTitle">مؤجل لحد ما نقرر نعمل سيرفر</div>
     <div class="note" id="futureNote">
@@ -1284,6 +1286,25 @@ $('#btnClearDemo').addEventListener('click',function(){
 });
 $('#btnSaveSet').addEventListener('click',saveSettings);
 $('#btnBackup2').addEventListener('click',backup);
+$('#btnRestore').addEventListener('click',function(){$('#fileRestore').click();});
+$('#fileRestore').addEventListener('change',function(e){
+  var f=e.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var d=JSON.parse(r.result);
+      if(!d||!d.products)throw new Error('bad');
+      if(!confirm('هيتم استبدال كل البيانات الحالية بالنسخة دي. متأكد؟'))return;
+      db=d;if(!db.settings)db.settings={shop:'الرحمة للزيوت والشحوم',owner:OWNER_PHONE};
+      if(!db.seq)db.seq=1;
+      save();renderProducts();renderCart();renderAll();
+      $('#sheetSet').classList.remove('on');
+      toast('اترجعت النسخة الاحتياطية');
+    }catch(err){toast('الملف ده مش نسخة صحيحة');}
+  };
+  r.readAsText(f);
+  e.target.value='';
+});
 
 /* ================= BOOT ================= */
 load();
