@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f3d2e">
+<meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="0">
 <title>الرحمة للزيوت والشحوم — نقطة بيع</title>
 <style>
 :root{
@@ -605,6 +608,10 @@ nav.tabs button.on{color:var(--green)}
     <button class="btn ghost" id="btnBackup2">تنزيل نسخة احتياطية (JSON)</button>
     <button class="btn ghost" id="btnRestore">استرجاع من نسخة احتياطية</button>
     <input type="file" id="fileRestore" accept="application/json,.json" class="hide">
+    <div class="note" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <span>نسخة البرنامج: <b id="buildTxt">—</b></span>
+      <button class="btn ghost" id="btnUpdate" style="margin:0;width:auto;padding:6px 14px">تحديث النسخة</button>
+    </div>
     <button class="btn danger" id="btnClearDemo">مسح البيانات التجريبية (أصناف وعملاء وفواتير)</button>
     <div class="sectionTitle">مؤجل لحد ما نقرر نعمل سيرفر</div>
     <div class="note" id="futureNote">
@@ -639,6 +646,7 @@ nav.tabs button.on{color:var(--green)}
 <div id="errbox" style="position:fixed;bottom:0;left:0;right:0;background:#c0392b;color:#fff;font:11px monospace;padding:5px;z-index:999;display:none"></div>
 <script>
 "use strict";
+var BUILD='2026-12-21-1140';
 window.onerror=function(m,s,l,c){var e=document.getElementById('errbox');if(e){e.style.display='block';e.textContent=m+' @'+l+':'+c;}};
 
 /* ================= EAN-13 barcode ================= */
@@ -1807,6 +1815,11 @@ $('#btnClearDemo').addEventListener('click',function(){
   save();renderAll();renderProducts();renderCart();$('#sheetSet').classList.remove('on');
   toast('اتمسحت البيانات التجريبية — ابدأ بأصنافك');
 });
+$('#btnUpdate').addEventListener('click',function(){
+  try{if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}}catch(e){}
+  if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}
+  var u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString());
+});
 $('#btnSaveSet').addEventListener('click',saveSettings);
 $('#btnBackup2').addEventListener('click',backup);
 $('#btnRestore').addEventListener('click',function(){$('#fileRestore').click();});
@@ -1828,6 +1841,26 @@ $('#fileRestore').addEventListener('change',function(e){
   r.readAsText(f);
   e.target.value='';
 });
+
+/* ================= VERSION / AUTO-UPDATE ================= */
+if($('#buildTxt'))$('#buildTxt').textContent=BUILD;
+var _bc=0;
+function checkBuild(){
+  var now=Date.now();
+  if(now-_bc<600000)return; _bc=now;
+  var forced=new URL(location.href).searchParams.has('v');
+  fetch('index.html?probe='+now,{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
+    var m=t.match(/var BUILD='([^']+)'/);
+    if(m&&m[1]!==BUILD){
+      if(forced){try{sessionStorage.setItem('rahma_stuck','1');}catch(e){}return;}
+      var u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString());
+    }
+  }).catch(function(){});
+}
+try{if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}}catch(e){}
+if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}
+checkBuild();
+document.addEventListener('visibilitychange',function(){if(!document.hidden)checkBuild();});
 
 /* ================= BOOT ================= */
 load();
