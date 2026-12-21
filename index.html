@@ -175,6 +175,49 @@ nav.tabs button.on{color:var(--green)}
 .ins b{font-size:13px;color:var(--green);line-height:1.35;display:block;margin-top:2px}
 .inswide{grid-column:1/-1;background:#eef4f1;border-radius:11px;padding:9px 11px;font-size:12.5px;
   font-weight:700;color:var(--green)}
+
+/* ---------- desktop / shop counter ---------- */
+@media (min-width:900px){
+  body{padding-bottom:78px}
+  .topbar{padding:10px 22px}
+  .topbar .row1{gap:12px}
+  .shop{font-size:17px}
+  .shop small{font-size:11px}
+  .logo{width:36px;height:36px;font-size:17px}
+  .owner a{font-size:14px}
+  .gear{width:36px;height:36px}
+  .syncbar{margin-top:4px;font-size:11.5px}
+  nav.tabs{position:sticky;top:0;z-index:19;height:auto;display:flex;gap:6px;padding:8px 22px;
+    background:#fff;border-top:0;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  nav.tabs button{flex-direction:row;gap:8px;padding:9px 18px;border-radius:10px;font-size:14px;color:var(--muted)}
+  nav.tabs button.on{background:#eaf2ee;color:var(--green)}
+  nav.tabs button svg{width:19px;height:19px}
+  main{max-width:1440px;padding:16px 22px 22px}
+  #tab-sell.on{display:grid;grid-template-columns:1fr 400px;gap:16px;align-items:start}
+  #tab-sell:not(.on){display:none}
+  #tab-sell #alertStrip,#tab-sell .scanwrap{grid-column:1/-1;margin-bottom:0}
+  #products{grid-template-columns:repeat(3,1fr);gap:10px}
+  #tab-sell:has(#cartWrap.hide) #products{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}
+  #cartWrap{position:sticky;top:118px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+  .carthead{margin:0 0 8px}
+  .bottombar{position:fixed;inset-inline:0;bottom:0;max-width:1440px;margin:0 auto;border:1px solid var(--line);
+    border-bottom:0;border-radius:14px 14px 0 0;padding:10px 24px;box-shadow:0 -2px 14px rgba(0,0,0,.07)}
+  .bottombar .tot b{font-size:22px}
+  .paybtn{padding:14px 40px;font-size:17px}
+  .stat{grid-template-columns:repeat(4,1fr)}
+  #custList,#invList,#rTop,#rDebts,#rLow,#rInvoices{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .item{margin-bottom:0}
+  .insights{grid-template-columns:repeat(3,1fr)}
+  .sheet .panel{inset-inline:auto;left:50%;transform:translateX(-50%);width:640px;bottom:40px;
+    border-radius:16px;max-height:86vh}
+  .sheet .panel.full{width:1000px;top:40px;bottom:40px;max-height:none}
+  .pname{font-size:14.5px}
+  .pprice{font-size:17px}
+}
+@media (min-width:1280px){
+  #products{grid-template-columns:repeat(4,1fr)}
+  #tab-sell:has(#cartWrap.hide) #products{grid-template-columns:repeat(5,1fr)}
+}
 #printArea{display:none}
 @media print{
   html,body{background:#fff!important}
@@ -211,6 +254,13 @@ nav.tabs button.on{color:var(--green)}
   </div>
   <div class="syncbar"><span class="dot off" id="syncDot"></span><span id="syncTxt">محلي — البيانات على الجهاز ده بس</span></div>
 </header>
+
+<nav class="tabs">
+  <button data-tab="sell" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.4h11.2L21 7H6"/></svg>البيع</button>
+  <button data-tab="cust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4S18.3 16.4 19.5 20"/></svg>العملاء</button>
+  <button data-tab="inv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>المخزون</button>
+  <button data-tab="rep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>التقرير</button>
+</nav>
 
 <main>
   <!-- ================= SELL ================= -->
@@ -302,12 +352,7 @@ nav.tabs button.on{color:var(--green)}
   <button class="paybtn" id="btnPay" disabled>دفع</button>
 </div>
 
-<nav class="tabs">
-  <button data-tab="sell" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.4h11.2L21 7H6"/></svg>البيع</button>
-  <button data-tab="cust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4S18.3 16.4 19.5 20"/></svg>العملاء</button>
-  <button data-tab="inv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>المخزون</button>
-  <button data-tab="rep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>التقرير</button>
-</nav>
+
 
 <!-- pay sheet -->
 <div class="sheet" id="sheetPay">
@@ -435,16 +480,23 @@ nav.tabs button.on{color:var(--green)}
     <div class="field"><label>اسم المحل</label><input id="setShop"></div>
     <div class="field"><label>تليفون صاحب المحل (بيظهر على كل شاشة)</label><input id="setOwner" inputmode="tel"></div>
     <div class="field"><label>تليفون المحل / العنوان</label><input id="setAddr"></div>
-    <div class="sectionTitle">المزامنة (السحابة)</div>
-    <div id="syncBox" class="note">مش متوصّل. البيانات على الجهاز ده بس.</div>
-    <div class="field"><label>كود المحل (نفس الكود على كل الأجهزة)</label><input id="setShopId" placeholder="rahma-shop"></div>
-    <div class="field"><label>إيميل الدخول للسحابة</label><input id="setEmail" inputmode="email" placeholder="owner@example.com"></div>
-    <div class="field"><label>كلمة السر</label><input id="setPass" type="password" placeholder="••••••"></div>
-    <button class="btn primary" id="btnConnect">توصيل ومزامنة</button>
-    <button class="btn ghost" id="btnPushNow">رفع البيانات دلوقتي</button>
-    <button class="btn ghost" id="btnPullNow">تنزيل أحدث بيانات من السحابة</button>
     <button class="btn primary" id="btnSaveSet">حفظ الإعدادات</button>
-    <button class="btn danger" id="btnClearDemo">مسح البيانات التجريبية (أصناف وعملاء)</button>
+    <button class="btn ghost" id="btnBackup2">تنزيل نسخة احتياطية (JSON)</button>
+    <button class="btn danger" id="btnClearDemo">مسح البيانات التجريبية (أصناف وعملاء وفواتير)</button>
+    <div class="sectionTitle">مؤجل لحد ما نقرر نعمل سيرفر</div>
+    <div class="note" id="futureNote">
+      <b>1. مزامنة الأجهزة (كاشير + موبايل صاحب المحل):</b> محتاجة حساب سحابة مجاني على حجم محل واحد
+      (Firebase أو Supabase) + تسجيل دخول + قاعدة بيانات. الخطوة الواحدة اللي هتتغير هنا: مفتاح المشروع.<br><br>
+      <b>2. تقرير صاحب المحل من بره البلد:</b> بيحتاج نفس السحابة عشان موبايله يقرأ نفس البيانات.
+      من غيرها: زرار «إرسال تقرير واتساب» في تاب التقرير شغال دلوقتي وبايعت الأرقام كاملة.<br><br>
+      <b>3. إشعارات من غير ما يفتح البرنامج:</b> محتاجة حاجة تشتغل لوحدها كل يوم (سيرفر صغير أو
+      GitHub Actions مجاني) + Web Push للمتصفح، والبيانات لازم تكون مرفوعة الأول. مفيش طريقة موثوقة
+      تبعت إشعار من غير ده. البديل من غير سيرفر: واتساب من الكاشير.
+    </div>
+    <div class="note" style="background:#eef4f1;border-color:#cfe0d8;color:#0f3d2e">
+      <b>النسخ الاحتياطي:</b> كل البيانات على المتصفح ده. نزّل نسخة JSON كل فترة،
+      وهي اللي تنقل الشغل لجهاز تاني.
+    </div>
   </div>
 </div>
 
@@ -704,7 +756,7 @@ function saveInvoice(){
   $('#doneBody').innerHTML=invoiceHtml(inv);
   $('#sheetDone').classList.add('on');
   cart=[];renderCart();renderProducts();renderAll();
-  cloud.push();
+  afterSave();
   toast('اتحفظت الفاتورة #'+inv.no);
 }
 function printInvoice(){
@@ -753,7 +805,7 @@ function saveCust(){
   if(editCust){var c=cust(editCust);c.name=name;c.phone=$('#cPhone').value.trim();c.note=$('#cNote').value.trim();c.updatedAt=nowISO();}
   else{db.customers.push({id:uid('c'),name:name,phone:$('#cPhone').value.trim(),note:$('#cNote').value.trim(),
     balance:num($('#cOpen').value)||0,updatedAt:nowISO()});}
-  save();$('#sheetCust').classList.remove('on');renderCustomers();renderAll();cloud.push();toast('اتحفظ');
+  save();$('#sheetCust').classList.remove('on');renderCustomers();renderAll();afterSave();toast('اتحفظ');
 }
 function delCust(){
   if(!editCust)return;
@@ -761,7 +813,7 @@ function delCust(){
   if(+c.balance>0){toast('عليه فلوس — مش هينفع يتحذف');return;}
   if(!confirm('تحذف العميل ده؟'))return;
   db.customers=db.customers.filter(function(x){return x.id!==editCust;});
-  save();$('#sheetCust').classList.remove('on');renderCustomers();renderAll();cloud.push();toast('اتحذف');
+  save();$('#sheetCust').classList.remove('on');renderCustomers();renderAll();afterSave();toast('اتحذف');
 }
 function openCustDetail(id){
   viewCust=id;var c=cust(id);if(!c)return;
@@ -802,7 +854,7 @@ function doCollect(){
   c.balance=num((+c.balance||0)-amt);c.updatedAt=nowISO();
   db.payments.push({id:uid('y'),ts:nowISO(),customerId:c.id,amount:amt,note:$('#payNote').value.trim()});
   save();$('#sheetPay2').classList.remove('on');
-  openCustDetail(c.id);renderCustomers();renderAll();cloud.push();toast('اتحصل '+money(amt)+' ج.م');
+  openCustDetail(c.id);renderCustomers();renderAll();afterSave();toast('اتحصل '+money(amt)+' ج.م');
 }
 function waDebt(){
   var c=cust(viewCust);if(!c)return;
@@ -857,13 +909,13 @@ function saveProd(){
     min:+$('#pMin').value||3,unit:$('#pUnit').value.trim()||'عبوة',updatedAt:nowISO()};
   if(editProd){var p=prod(editProd);Object.keys(obj).forEach(function(k){p[k]=obj[k];});}
   else{obj.id=uid('p');obj.src='';db.products.push(obj);}
-  save();$('#sheetProd').classList.remove('on');renderInventory();renderProducts();renderAll();cloud.push();toast('اتحفظ');
+  save();$('#sheetProd').classList.remove('on');renderInventory();renderProducts();renderAll();afterSave();toast('اتحفظ');
 }
 function delProd(){
   if(!editProd)return;
   if(!confirm('تحذف الصنف ده؟'))return;
   db.products=db.products.filter(function(p){return p.id!==editProd;});
-  save();$('#sheetProd').classList.remove('on');renderInventory();renderProducts();renderAll();cloud.push();toast('اتحذف');
+  save();$('#sheetProd').classList.remove('on');renderInventory();renderProducts();renderAll();afterSave();toast('اتحذف');
 }
 function openStockIn(){
   var p=prod(editProd);if(!p)return;
@@ -880,7 +932,7 @@ function doStockIn(){
   p.updatedAt=nowISO();
   db.moves.push({id:uid('m'),ts:nowISO(),productId:p.id,qty:q,type:'in',cost:cost,note:$('#sNote').value.trim()});
   save();$('#sheetStock').classList.remove('on');$('#sheetProd').classList.remove('on');
-  renderInventory();renderProducts();renderAll();cloud.push();toast('اتضاف '+q+' للمخزون');
+  renderInventory();renderProducts();renderAll();afterSave();toast('اتضاف '+q+' للمخزون');
 }
 </script>
 <script>
@@ -967,108 +1019,10 @@ function backup(){
   a.download='rahma-pos-backup-'+dayKey()+'.json';a.click();
 }
 
-/* ================= CLOUD (Firestore REST) ================= */
-var FB={projectId:'',apiKey:''};
-var cloud={
-  token:null,refresh:null,busy:false,lastSync:null,
-  enabled:function(){return !!(FB.projectId&&FB.apiKey);},
-  setStatus:function(kind,txt){
-    var dot=$('#syncDot');dot.className='dot '+(kind==='ok'?'':kind==='err'?'err':'off');
-    $('#syncTxt').textContent=txt;
-  },
-  docUrl:function(){
-    return 'https://firestore.googleapis.com/v1/projects/'+FB.projectId+'/databases/(default)/documents/shops/'+
-      encodeURIComponent(db.settings.shopId||'rahma-shop')+'?key='+FB.apiKey;
-  },
-  signIn:async function(email,pass){
-    var r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+FB.apiKey,{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({email:email,password:pass,returnSecureToken:true})});
-    var j=await r.json();
-    if(!r.ok)throw new Error((j.error&&j.error.message)||'فشل الدخول');
-    this.token=j.idToken;this.refresh=j.refreshToken;
-    try{localStorage.setItem('rahma_rt',j.refreshToken);}catch(e){}
-    return j;
-  },
-  refreshToken:async function(){
-    var rt=this.refresh||localStorage.getItem('rahma_rt');
-    if(!rt)return false;
-    var r=await fetch('https://securetoken.googleapis.com/v1/token?key='+FB.apiKey,{
-      method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
-      body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(rt)});
-    if(!r.ok)return false;
-    var j=await r.json();this.token=j.id_token;this.refresh=j.refresh_token;
-    try{localStorage.setItem('rahma_rt',j.refresh_token);}catch(e){}
-    return true;
-  },
-  pull:async function(){
-    if(!this.enabled())return null;
-    if(!this.token&&!await this.refreshToken())return null;
-    var r=await fetch(this.docUrl(),{headers:{Authorization:'Bearer '+this.token}});
-    if(r.status===404)return null;
-    if(r.status===401){this.token=null;if(await this.refreshToken())return this.pull();return null;}
-    if(!r.ok)throw new Error('pull '+r.status);
-    var j=await r.json();
-    var raw=j.fields&&j.fields.json&&j.fields.json.stringValue;
-    if(!raw)return null;
-    try{return JSON.parse(raw);}catch(e){return null;}
-  },
-  push:async function(force){
-    if(!this.enabled()||this.busy)return;
-    if(!this.token&&!await this.refreshToken()){this.setStatus('off','مش مسجل دخول — البيانات محلي');return;}
-    this.busy=true;this.setStatus('sync','بيزامن...');
-    try{
-      var remote=await this.pull();
-      if(remote&&!force&&remote.updatedAt&&db.updatedAt&&new Date(remote.updatedAt)>new Date(db.updatedAt)&&(remote.rev||0)>(db.rev||0)){
-        db=mergeDb(remote,db);
-      }
-      db.rev=(db.rev||0)+1;db.updatedAt=nowISO();
-      var body={fields:{json:{stringValue:JSON.stringify(db)},rev:{integerValue:String(db.rev)},
-        updatedAt:{stringValue:db.updatedAt},shopId:{stringValue:db.settings.shopId||'rahma-shop'}}};
-      var r=await fetch(this.docUrl(),{method:'PATCH',headers:{Authorization:'Bearer '+this.token,'Content-Type':'application/json'},body:JSON.stringify(body)});
-      if(!r.ok)throw new Error('push '+r.status);
-      save();this.lastSync=new Date();
-      this.setStatus('ok','متزامن — آخر رفع '+new Date().toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'}));
-      renderAll();
-    }catch(e){this.setStatus('err','المزامنة وقعت — البيانات محفوظة محلي');}
-    finally{this.busy=false;}
-  },
-  pullNow:async function(){
-    if(!this.enabled()){toast('مفيش إعدادات سحابة');return;}
-    try{
-      var remote=await this.pull();
-      if(!remote){toast('مفيش بيانات مرفوعة بعد');return;}
-      db=mergeDb(remote,db);save();renderAll();
-      this.setStatus('ok','اتنزلت أحدث بيانات من السحابة');
-      toast('تم التنزيل');
-    }catch(e){toast('التنزيل فشل');}
-  }
-};
-function mergeDb(a,b){
-  function byId(x,y){
-    var map={},out=[];
-    (x||[]).forEach(function(o){map[o.id]=o;});
-    (y||[]).forEach(function(o){
-      var old=map[o.id];
-      if(!old){map[o.id]=o;return;}
-      var t1=new Date(old.updatedAt||old.ts||0),t2=new Date(o.updatedAt||o.ts||0);
-      if(t2>=t1)map[o.id]=o;
-    });
-    Object.keys(map).forEach(function(k){out.push(map[k]);});
-    return out;
-  }
-  var m=JSON.parse(JSON.stringify(a));
-  m.products=byId(a.products,b.products);
-  m.customers=byId(a.customers,b.customers);
-  m.invoices=byId(a.invoices,b.invoices);
-  m.payments=byId(a.payments,b.payments);
-  m.moves=byId(a.moves,b.moves);
-  m.seq=Math.max(a.seq||1,b.seq||1);
-  m.rev=Math.max(a.rev||0,b.rev||0);
-  m.updatedAt=(new Date(a.updatedAt||0)>new Date(b.updatedAt||0))?a.updatedAt:b.updatedAt;
-  m.settings=b.settings||a.settings;
-  return m;
-}
+/* ================= SYNC (مؤجل بقرار صاحب المحل) ================= */
+/* كل حفظ في البرنامج بينادي afterSave(). دلوقتي فاضي.
+   لما يتقرر السيرفر: هنا يتحط الدفع للسحابة (Firestore/Supabase) + الدمج بالسجلات. */
+function afterSave(){}
 </script>
 <script>
 /* ================= ALERTS + INSIGHTS (rule-based, no model) ================= */
@@ -1258,44 +1212,16 @@ function openSettings(){
   $('#setShop').value=db.settings.shop||'';
   $('#setOwner').value=db.settings.owner||OWNER_PHONE;
   $('#setAddr').value=db.settings.addr||'';
-  $('#setShopId').value=db.settings.shopId||'rahma-shop';
-  $('#setEmail').value=(db.settings.cloud&&db.settings.cloud.email)||'';
-  $('#setPass').value='';
-  var box=$('#syncBox');
-  if(!cloud.enabled()){
-    box.innerHTML='<b>المزامنة لسه متوصّلة.</b> السيرفر (Firebase) مستني قرار صاحب المحل على أي حساب جوجل يتعمل. '+
-      'كل حاجة تانية شغالة، والبيانات محفوظة على الجهاز ده.';
-  }else{
-    box.innerHTML='السيرفر متظبط على مشروع <b>'+esc(FB.projectId)+'</b>. '+
-      (cloud.token?'متصل دلوقتي.':'سجّل الدخول تحت عشان تزامن.');
-  }
   $('#sheetSet').classList.add('on');
 }
 function saveSettings(){
   db.settings.shop=$('#setShop').value.trim()||'الرحمة للزيوت والشحوم';
   db.settings.owner=$('#setOwner').value.trim()||OWNER_PHONE;
   db.settings.addr=$('#setAddr').value.trim();
-  db.settings.shopId=($('#setShopId').value.trim()||'rahma-shop').replace(/[^a-zA-Z0-9_-]/g,'-');
-  db.settings.cloud=db.settings.cloud||{};
-  db.settings.cloud.email=$('#setEmail').value.trim();
   save();$('#sheetSet').classList.remove('on');
   $('.shop').innerHTML=esc(db.settings.shop)+'<small>زيوت · شحومات · معدات</small>';
   var oa=document.querySelector('.owner a');if(oa){oa.textContent=db.settings.owner;oa.href='tel:'+db.settings.owner;}
   toast('اتحفظت الإعدادات');
-}
-async function connectCloud(){
-  if(!cloud.enabled()){toast('السيرفر لسه مش متظبط');return;}
-  var email=$('#setEmail').value.trim(),pass=$('#setPass').value;
-  if(!email||!pass){toast('اكتب الإيميل والباسورد');return;}
-  try{
-    await cloud.signIn(email,pass);
-    db.settings.shopId=($('#setShopId').value.trim()||'rahma-shop').replace(/[^a-zA-Z0-9_-]/g,'-');
-    db.settings.cloud={email:email};
-    save();$('#sheetSet').classList.remove('on');
-    cloud.setStatus('sync','متصل — بيزامن...');
-    await cloud.push(true);
-    toast('اتوصل بالسحابة');
-  }catch(e){toast('الدخول فشل: '+e.message);}
 }
 
 /* ================= EVENTS ================= */
@@ -1357,16 +1283,14 @@ $('#btnClearDemo').addEventListener('click',function(){
   toast('اتمسحت البيانات التجريبية — ابدأ بأصنافك');
 });
 $('#btnSaveSet').addEventListener('click',saveSettings);
-$('#btnConnect').addEventListener('click',connectCloud);
-$('#btnPushNow').addEventListener('click',function(){cloud.push(true);});
-$('#btnPullNow').addEventListener('click',function(){cloud.pullNow();});
+$('#btnBackup2').addEventListener('click',backup);
 
 /* ================= BOOT ================= */
 load();
 renderProducts();renderCart();renderAll();
 if(db.settings.shop){$('.shop').innerHTML=esc(db.settings.shop)+'<small>زيوت · شحومات · معدات</small>';}
-if(cloud.enabled()){cloud.setStatus('off','مستعد للمزامنة');cloud.push(false);}
-else{cloud.setStatus('off','محلي — البيانات على الجهاز ده بس');}
+$('#syncTxt').textContent='محلي — البيانات على الجهاز ده بس';
+$('#syncDot').className='dot off';
 
 var qs=new URLSearchParams(location.search);
 if(qs.get('tab'))setTab(qs.get('tab'));
@@ -1376,6 +1300,7 @@ if(qs.get('demo')){
   openPay();
 }
 if(qs.get('demo')==='done'){$('#btnSaveInv').click();}
+if(qs.get('demo')==='set'){openSettings();}
 if(qs.get('demo')==='alerts'){renderAlerts();$('#sheetAlerts').classList.add('on');}
 if(qs.get('credit')){$('#payMethod').value='credit';$('#payMethod').dispatchEvent(new Event('change'));}
 if(qs.get('demo')==='cust'){openCustDetail(db.customers[0]?db.customers[0].id:'');}
