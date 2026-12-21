@@ -96,7 +96,14 @@ main{padding:9px 9px 4px;max-width:820px;margin:0 auto}
 .cchip.on{background:#0f3d2e;color:#fff;border-color:#0f3d2e}
 .cchip.on b{color:#cfe3d9}
 .cchip.back{background:#eef4f1}
-body.hasstrip{padding-bottom:calc(var(--nav) + 132px)}
+.sellpad{display:none}
+@media (max-width:899px){
+  .sellpad{display:block;height:0}
+  #cartWrap.dock{position:fixed;inset-inline:0;z-index:23;max-height:44vh;overflow-y:auto;
+    background:#fff;border-top:1px solid var(--line);border-radius:14px 14px 0 0;
+    padding:8px 10px;box-shadow:0 -2px 12px rgba(0,0,0,.08);margin:0}
+  #cartWrap.dock .carthead{position:sticky;top:0;background:#fff;padding-bottom:4px;z-index:1}
+}
 @media (min-width:900px){
   .catgrid{grid-template-columns:repeat(4,1fr)}
   .catstrip{bottom:66px;max-width:1440px;margin:0 auto;border:1px solid var(--line);border-radius:14px 14px 0 0}
@@ -342,6 +349,7 @@ nav.tabs button.on{color:var(--green)}
       <div class="carthead"><b>الفاتورة الحالية</b><button id="btnClear">مسح الكل</button></div>
       <div id="cart"></div>
     </div>
+    <div id="sellPad" class="sellpad"></div>
   </section>
 
   <!-- ================= PURCHASE INVOICE ================= -->
@@ -696,7 +704,7 @@ nav.tabs button.on{color:var(--green)}
 <div id="errbox" style="position:fixed;bottom:0;left:0;right:0;background:#c0392b;color:#fff;font:11px monospace;padding:5px;z-index:999;display:none"></div>
 <script>
 "use strict";
-var BUILD='2026-12-21-1255';
+var BUILD='2026-12-21-1305';
 window.onerror=function(m,s,l,c){var e=document.getElementById('errbox');if(e){e.style.display='block';e.textContent=m+' @'+l+':'+c;}};
 
 /* ================= EAN-13 barcode ================= */
@@ -1018,7 +1026,7 @@ function renderProducts(){
           '<span class="stock'+(low?' low':'')+'">'+(p.stock!=null?p.stock+' '+esc(p.unit||''):'')+'</span></div></button>';
       }).join('');
     }
-    renderCatStrip();
+    renderCatStrip();dockSell();
     return;
   }
   /* 2) categories screen */
@@ -1037,7 +1045,7 @@ function renderProducts(){
           (lowN?'<span class="ccount low">'+lowN+' خلص</span>':'')+'</span></button>';
       }).join('');
     }
-    renderCatStrip();
+    renderCatStrip();dockSell();
     return;
   }
   /* 3) inside one category */
@@ -1064,6 +1072,7 @@ function renderCatStrip(){
   s.innerHTML='<button class="cchip back" data-cat="">الأقسام</button>'+cs.map(function(c){
     return '<button class="cchip'+(c.name===sellCat?' on':'')+'" data-cat="'+esc(c.name)+'">'+esc(c.name)+' <b>'+c.count+'</b></button>';
   }).join('');
+  dockSell();
 }
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-cat]');
@@ -1079,10 +1088,32 @@ function cartTotal(){
   cart.forEach(function(l){var p=prod(l.id);if(p){t+=p.price*l.qty;c+=(+p.cost||0)*l.qty;n+=l.qty;}});
   return {total:num(t),cost:num(c),count:n};
 }
+function dockSell(){
+  var bar=$('#bottomBar'),strip=$('#catStrip'),cartWrap=$('#cartWrap'),pad=$('#sellPad');
+  if(!bar||!strip||!cartWrap||!pad)return;
+  var mobile=window.innerWidth<900;
+  var br=bar.getBoundingClientRect();
+  var barTop=(window.innerHeight-br.bottom)+br.height;
+  var stripVisible=!strip.classList.contains('hide')&&strip.innerHTML.replace(/\s/g,'')!=='';
+  var stripH=0;
+  if(stripVisible){strip.style.bottom=barTop+'px';stripH=strip.offsetHeight;}else{strip.style.bottom='';}
+  var cartVisible=!cartWrap.classList.contains('hide')&&cartWrap.querySelectorAll('.cartline').length>0;
+  var cartH=0;
+  if(cartVisible&&mobile){
+    cartWrap.classList.add('dock');
+    cartWrap.style.bottom=(barTop+stripH)+'px';
+    cartH=Math.min(cartWrap.offsetHeight,Math.round(window.innerHeight*0.44));
+  }else{
+    cartWrap.classList.remove('dock');
+    cartWrap.style.bottom='';
+    cartH=(cartVisible&&!mobile)?cartWrap.offsetHeight:0;
+  }
+  pad.style.height=mobile?(barTop+stripH+cartH+10)+'px':'0px';
+}
 function renderCart(){
   var wrap=$('#cartWrap'),box=$('#cart'),s=cartTotal();
   if(!cart.length){wrap.classList.add('hide');$('#bottomBar').style.opacity=.55;
-    $('#totCount').textContent='0 قطعة';$('#totVal').textContent='0 ج.م';$('#btnPay').disabled=true;return;}
+    $('#totCount').textContent='0 قطعة';$('#totVal').textContent='0 ج.م';$('#btnPay').disabled=true;dockSell();return;}
   wrap.classList.remove('hide');$('#bottomBar').style.opacity=1;
   box.innerHTML=cart.map(function(l,i){
     var p=prod(l.id);if(!p)return '';
@@ -1093,6 +1124,7 @@ function renderCart(){
   $('#totCount').textContent=s.count+' قطعة';
   $('#totVal').textContent=money(s.total)+' ج.م';
   $('#btnPay').disabled=false;
+  dockSell();
 }
 function addToCart(id){
   var p=prod(id);if(!p)return;
@@ -2029,6 +2061,8 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)chec
   setTimeout(function(){sp.classList.add('out');setTimeout(function(){sp.remove();},400);},850);
 })();
 
+window.addEventListener('resize',function(){try{dockSell();}catch(e){}});
+window.addEventListener('orientationchange',function(){setTimeout(function(){try{dockSell();}catch(e){}},250);});
 /* ================= BOOT ================= */
 load();
 renderProducts();renderCart();fillSupplierSelect();renderBuyProducts();renderBCart();renderAll();
